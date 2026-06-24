@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Railfans.id</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <h1><span>🚂</span> Railfans.id</h1>
+    <div class="header-actions">
+        <button onclick="switchPage('page-search', document.querySelector('.nav-item[onclick*=\"page-search\"]'))">🔍</button>
+        <button onclick="switchPage('page-upload', document.querySelector('.nav-item.upload-trigger'))">📸</button>
+    </div>
+</header>
+
+<!-- ===== HALAMAN FEED ===== -->
+<main id="page-feed" class="page active">
+    <section class="story-section">
+        <div class="story-item" onclick="alert('📸 Upload story kereta-mu!')">
+            <div class="story-avatar">+</div>
+            <span>Story-mu</span>
+        </div>
+        <div class="story-item">
+            <div class="story-avatar" style="background:#e74c3c;">R</div>
+            <span>Rail_Jogja</span>
+        </div>
+        <div class="story-item">
+            <div class="story-avatar" style="background:#3498db;">B</div>
+            <span>Bang_Rail</span>
+        </div>
+        <div class="story-item">
+            <div class="story-avatar" style="background:#2ecc71;">S</div>
+            <span>Solo_Fan</span>
+        </div>
+        <div class="story-item">
+            <div class="story-avatar" style="background:#f39c12;">A</div>
+            <span>Argo_Fan</span>
+        </div>
+    </section>
+    <div id="feedContainer"></div>
+</main>
+
+<!-- ===== HALAMAN CHAT ===== -->
+<section id="page-chat" class="page">
+    <div class="page-header">💬 Pesan</div>
+    <div class="chat-list">
+        <div class="chat-item" onclick="alert('💬 Chat dengan @Rail_Jogja')">
+            <div class="chat-avatar" style="background:#e74c3c;">R</div>
+            <div class="chat-info">
+                <span class="name">Rail_Jogja</span>
+                <span class="last-msg">CC206 hari ini mantap bang!</span>
+            </div>
+            <span class="chat-time">10:32</span>
+        </div>
+        <div class="chat-item" onclick="alert('💬 Chat dengan @Bang_Rail')">
+            <div class="chat-avatar" style="background:#3498db;">B</div>
+            <div class="chat-info">
+                <span class="name">Bang_Rail</span>
+                <span class="last-msg">Nanti malam ada KA Bima lewat</span>
+            </div>
+            <span class="chat-time">08:15</span>
+        </div>
+        <div class="chat-item" onclick="alert('💬 Chat dengan @Solo_Fan')">
+            <div class="chat-avatar" style="background:#2ecc71;">S</div>
+            <div class="chat-info">
+                <span class="name">Solo_Fan</span>
+                <span class="last-msg">Foto siapa tadi yang paling keren?</span>
+            </div>
+            <span class="chat-time">Kemarin</span>
+        </div>
+        <div class="chat-item" onclick="alert('💬 Chat dengan @Argo_Fan')">
+            <div class="chat-avatar" style="background:#f39c12;">A</div>
+            <div class="chat-info">
+                <span class="name">Argo_Fan</span>
+                <span class="last-msg">Besok ke stasiun yuk bareng!</span>
+            </div>
+            <span class="chat-time">Kemarin</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== HALAMAN UPLOAD ===== -->
+<section id="page-upload" class="page">
+    <div class="page-header">📸 Upload Momen Kereta</div>
+    <div class="upload-container">
+        <div class="form-group">
+            <label>Pilih Foto</label>
+            <input type="file" accept="image/*" capture="environment" id="fileInput">
+        </div>
+        <div id="previewContainer" class="preview-box">
+            <span class="placeholder">🖼️ Belum ada foto dipilih</span>
+        </div>
+        <div class="form-group">
+            <label>Caption / Cerita</label>
+            <textarea id="captionInput" rows="3" placeholder="Ceritakan momen kereta-mu..."></textarea>
+        </div>
+        <div class="upload-actions">
+            <button class="btn-cancel" onclick="cancelUpload()">Batal</button>
+            <button class="btn-post" onclick="postMoment()">📤 Posting Momen</button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== HALAMAN PROFIL ===== -->
+<section id="page-profile" class="page">
+    <div class="profile-header">
+        <div class="profile-avatar" id="profileAvatar">🚂</div>
+        <div class="profile-name" id="profileName">Railfan_Jogja</div>
+        <div class="profile-bio" id="profileBio">📷 Railfans | Pecinta kereta api | Jogja 🚂</div>
+        <div class="profile-stats">
+            <div><span class="num" id="postCountProfile">0</span><span class="label">Postingan</span></div>
+            <div><span class="num">1.2K</span><span class="label">Pengikut</span></div>
+            <div><span class="num">340</span><span class="label">Mengikuti</span></div>
+        </div>
+        <button class="edit-profile-btn" onclick="openEditProfile()">✏️ Edit Profil</button>
+    </div>
+    <div class="profile-menu">
+        <div class="menu-item" onclick="alert('📂 Lihat semua momen kereta-mu')">
+            <span class="icon">📂</span>
+            <span class="label">Momen Kereta Saya</span>
+            <span class="arrow">›</span>
+        </div>
+        <div class="menu-item" onclick="switchPage('page-upload', document.querySelector('.nav-item.upload-trigger'))">
+            <span class="icon">📸</span>
+            <span class="label">Upload Momen</span>
+            <span class="arrow">›</span>
+        </div>
+        <div class="menu-item" onclick="alert('❤️ Momen yang disukai')">
+            <span class="icon">❤️</span>
+            <span class="label">Momen Disukai</span>
+            <span class="arrow">›</span>
+        </div>
+        <div class="menu-item" onclick="openSettings()">
+            <span class="icon">⚙️</span>
+            <span class="label">Pengaturan</span>
+            <span class="arrow">›</span>
+        </div>
+        <div class="menu-item" onclick="alert('🚪 Keluar dari aplikasi')">
+            <span class="icon">🚪</span>
+            <span class="label">Keluar</span>
+            <span class="arrow">›</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== HALAMAN EDIT PROFIL ===== -->
+<section id="page-editprofile" class="page">
+    <div class="page-header">✏️ Edit Profil</div>
+    <div class="upload-container">
+        <div class="form-group">
+            <label>Nama Pengguna</label>
+            <input type="text" id="editName" placeholder="Masukkan nama baru" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+        </div>
+        <div class="form-group">
+            <label>Bio</label>
+            <textarea id="editBio" rows="3" placeholder="Tulis bio baru..." style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; resize:none; font-family:inherit;"></textarea>
+        </div>
+        <div class="form-group">
+            <label>Foto Profil (Emoji)</label>
+            <input type="text" id="editAvatar" placeholder="Contoh: 🚂, 📷, 🔥" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+        </div>
+        <div class="upload-actions">
+            <button class="btn-cancel" onclick="cancelEditProfile()">Batal</button>
+            <button class="btn-post" onclick="saveProfile()">💾 Simpan Profil</button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== HALAMAN SEARCH ===== -->
+<section id="page-search" class="page">
+    <div class="page-header">🔍 Cari Railfans</div>
+    <div class="upload-container">
+        <div class="form-group">
+            <label>Cari Nama Pengguna</label>
+            <div style="display:flex; gap:8px;">
+                <input type="text" id="searchInput" placeholder="Ketik nama railfans..." style="flex:1; padding:10px; border:1px solid #ddd; border-radius:8px;">
+                <button onclick="searchUsers()" style="background:#cc5500; color:white; border:none; padding:10px 20px; border-radius:8px; font-weight:bold; cursor:pointer;">🔍 Cari</button>
+            </div>
+        </div>
+        <div id="searchResults" style="margin-top:15px;">
+            <p style="color:#999; text-align:center;">🔎 Cari railfans lain di sini</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== HALAMAN PENGATURAN ===== -->
+<section id="page-settings" class="page">
+    <div class="page-header">⚙️ Pengaturan</div>
+    <div class="settings-container">
+        <div class="settings-item">
+            <span class="settings-icon">🌙</span>
+            <span class="settings-label">Mode Gelap</span>
+            <label class="switch">
+                <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode(this.checked)">
+                <span class="slider"></span>
+            </label>
+        </div>
+        <div class="settings-item">
+            <span class="settings-icon">🗑️</span>
+            <span class="settings-label">Hapus Semua Postingan</span>
+            <button class="settings-btn-danger" onclick="clearAllPosts()">Hapus</button>
+        </div>
+        <div class="settings-item">
+            <span class="settings-icon">📊</span>
+            <span class="settings-label">Total Postingan Tersimpan</span>
+            <span class="settings-badge" id="postCount">0</span>
+        </div>
+        <div class="settings-item" style="border-bottom: none;">
+            <span class="settings-icon">ℹ️</span>
+            <span class="settings-label">Versi Aplikasi</span>
+            <span class="settings-badge">Railfans.id v2.0</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== BOTTOM NAV ===== -->
+<nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchPage('page-feed', this)">
+        🏠 <span class="label">Beranda</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('page-chat', this)">
+        💬 <span class="label">Chat</span>
+        <span class="badge">3</span>
+    </button>
+    <button class="nav-item upload-trigger" onclick="switchPage('page-upload', this)">
+        ➕ <span class="label">Unggah</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('page-profile', this)">
+        👤 <span class="label">Profil</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('page-search', this)">
+        🔍 <span class="label">Cari</span>
+    </button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>

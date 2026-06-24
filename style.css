@@ -1,0 +1,891 @@
+/* ========== RESET ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+body {
+    background: #f5f5f5;
+    padding-bottom: 75px;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* ========== TEMA GELAP ========== */
+body.dark-theme {
+    background: #121212;
+    color: #e0e0e0;
+}
+/* HEADER TETAP ORANGE (tidak berubah saat dark) */
+body.dark-theme .header {
+    background: linear-gradient(135deg, #cc5500, #e67e22); /* tetap orange */
+}
+/* Elemen lain di dark mode */
+body.dark-theme .card,
+body.dark-theme .story-section,
+body.dark-theme .upload-container,
+body.dark-theme .profile-header,
+body.dark-theme .profile-menu,
+body.dark-theme .settings-container,
+body.dark-theme .page-header,
+body.dark-theme .bottom-nav {
+    background: #1e1e2e;
+    color: #e0e0e0;
+}
+body.dark-theme .card-header,
+body.dark-theme .card-actions,
+body.dark-theme .card-comments,
+body.dark-theme .chat-item,
+body.dark-theme .profile-menu .menu-item,
+body.dark-theme .settings-item {
+    border-color: #333;
+}
+body.dark-theme .card-user .location,
+body.dark-theme .card-comments,
+body.dark-theme .chat-info .last-msg,
+body.dark-theme .chat-time,
+body.dark-theme .profile-bio,
+body.dark-theme .profile-stats .label,
+body.dark-theme .settings-label {
+    color: #aaa;
+}
+body.dark-theme .card-user .name,
+body.dark-theme .chat-info .name,
+body.dark-theme .profile-name,
+body.dark-theme .card-comments strong,
+body.dark-theme .story-item span,
+body.dark-theme .card-actions .like-count,
+body.dark-theme .card-comments p strong {
+    color: #fff; /* putih biar kelihatan */
+}
+body.dark-theme .card-comments input,
+body.dark-theme .form-group textarea,
+body.dark-theme .form-group input[type="file"] {
+    background: #2a2a3e;
+    color: #e0e0e0;
+    border-color: #444;
+}
+body.dark-theme .card-comments input:focus,
+body.dark-theme .form-group textarea:focus {
+    border-color: #cc5500;
+}
+body.dark-theme .bottom-nav .nav-item {
+    color: #777;
+}
+body.dark-theme .bottom-nav .nav-item.active {
+    color: #e67e22;
+}
+body.dark-theme .preview-box {
+    border-color: #444;
+}
+body.dark-theme .preview-box .placeholder {
+    color: #666;
+}
+body.dark-theme .settings-btn-danger {
+    background: #8b0000;
+}
+body.dark-theme .settings-badge {
+    background: #2a2a3e;
+    color: #e0e0e0;
+}
+body.dark-theme .story-avatar {
+    background: #2a2a3e;
+    color: #aaa;
+}
+/* tambahan untuk tombol like di dark */
+body.dark-theme .card-actions button {
+    color: #ccc;
+}
+body.dark-theme .card-actions button.liked {
+    color: #e74c3c;
+}
+/* caption overlay tetap putih dengan background gelap */
+body.dark-theme .card-image .caption-overlay {
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    color: white;
+}
+/* menu card (titik tiga) */
+body.dark-theme .card-menu {
+    color: #ccc;
+}
+/* profil stats angka */
+body.dark-theme .profile-stats .num {
+    color: #fff;
+}
+
+/* ========== HEADER (TETAP ORANGE) ========== */
+.header {
+    background: linear-gradient(135deg, #cc5500, #e67e22);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.header h1 {
+    color: white;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+.header h1 span { font-size: 24px; }
+.header-actions {
+    display: flex;
+    gap: 18px;
+}
+.header-actions button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.header-actions button:active {
+    transform: scale(0.8);
+}
+
+/* ========== PAGE ========== */
+.page {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+.page.active {
+    display: block;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.page-header {
+    padding: 15px 20px;
+    background: white;
+    border-bottom: 1px solid #eee;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* ========== FEED ========== */
+.story-section {
+    background: white;
+    padding: 12px 15px;
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 10px;
+}
+.story-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 70px;
+    cursor: pointer;
+}
+.story-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid #cc5500;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ddd;
+    font-size: 24px;
+    font-weight: bold;
+    color: #555;
+}
+.story-item span {
+    font-size: 11px;
+    margin-top: 5px;
+    color: #333;
+}
+
+/* ========== CARD ========== */
+.card {
+    background: white;
+    margin: 12px 15px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.card-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    gap: 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+.card-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #cc5500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+.card-user {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.card-user .name {
+    font-weight: bold;
+    font-size: 14px;
+}
+.card-user .location {
+    font-size: 12px;
+    color: #999;
+}
+.card-menu {
+    font-size: 20px;
+    color: #666;
+    cursor: pointer;
+}
+
+.card-image {
+    width: 100%;
+    height: 280px;
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 50px;
+    position: relative;
+}
+.card-image .train-emoji {
+    font-size: 70px;
+}
+.card-image .caption-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 15px 15px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.6));
+    color: white;
+    font-size: 14px;
+}
+.card-image img {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-actions {
+    padding: 10px 15px;
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+.card-actions button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #555;
+    transition: 0.2s;
+}
+.card-actions button:active {
+    transform: scale(0.85);
+}
+.card-actions .like-count {
+    font-size: 14px;
+    color: #333;
+}
+
+.card-comments {
+    padding: 10px 15px 12px;
+    font-size: 13px;
+    color: #777;
+}
+.card-comments p {
+    margin-bottom: 4px;
+}
+.card-comments strong {
+    color: #333;
+}
+.card-comments .comment-input {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+.card-comments input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    font-size: 13px;
+    outline: none;
+}
+.card-comments input:focus {
+    border-color: #cc5500;
+}
+.card-comments .send-btn {
+    background: #cc5500;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ========== CHAT ========== */
+.chat-list {
+    padding: 10px 15px;
+}
+.chat-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+.chat-item:active {
+    background: #f9f9f9;
+}
+.chat-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #2ecc71;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+.chat-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.chat-info .name {
+    font-weight: bold;
+    font-size: 15px;
+}
+.chat-info .last-msg {
+    font-size: 13px;
+    color: #888;
+}
+.chat-time {
+    font-size: 11px;
+    color: #aaa;
+}
+
+/* ========== UPLOAD ========== */
+.upload-container {
+    background: white;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    resize: none;
+    font-family: inherit;
+}
+.form-group textarea:focus,
+.form-group input[type="file"]:focus {
+    border-color: #cc5500;
+    outline: none;
+}
+
+.preview-box {
+    text-align: center;
+    margin-bottom: 15px;
+    min-height: 100px;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    overflow: hidden;
+}
+.preview-box img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 8px;
+}
+.preview-box .placeholder {
+    color: #999;
+    font-size: 14px;
+}
+
+.upload-actions {
+    display: flex;
+    gap: 10px;
+}
+.upload-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.upload-actions .btn-cancel {
+    background: #eee;
+    color: #333;
+}
+.upload-actions .btn-post {
+    background: #cc5500;
+    color: white;
+}
+.upload-actions button:active {
+    transform: scale(0.97);
+}
+
+/* ========== PROFIL ========== */
+.profile-header {
+    background: white;
+    padding: 25px 20px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #cc5500;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: white;
+    font-weight: bold;
+}
+.profile-name {
+    font-size: 22px;
+    font-weight: bold;
+}
+.profile-bio {
+    color: #777;
+    font-size: 14px;
+    margin-top: 5px;
+}
+.profile-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 15px;
+}
+.profile-stats div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.profile-stats .num {
+    font-weight: bold;
+    font-size: 18px;
+}
+.profile-stats .label {
+    font-size: 12px;
+    color: #999;
+}
+
+.profile-menu {
+    background: white;
+    margin: 12px 15px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.profile-menu .menu-item {
+    padding: 15px 18px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+}
+.profile-menu .menu-item:last-child {
+    border-bottom: none;
+}
+.profile-menu .menu-item .icon {
+    font-size: 22px;
+    width: 30px;
+}
+.profile-menu .menu-item .label {
+    flex: 1;
+    font-size: 15px;
+}
+.profile-menu .menu-item .arrow {
+    color: #ccc;
+    font-size: 18px;
+}
+
+/* ========== SETTINGS ========== */
+.settings-container {
+    background: white;
+    margin: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+.settings-item {
+    padding: 16px 18px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.settings-item:last-child {
+    border-bottom: none;
+}
+.settings-icon {
+    font-size: 22px;
+    width: 32px;
+}
+.settings-label {
+    flex: 1;
+    font-size: 15px;
+}
+.settings-badge {
+    background: #eee;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #555;
+}
+.settings-btn-danger {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.settings-btn-danger:active {
+    transform: scale(0.95);
+}
+
+/* ===== TOGGLE SWITCH ===== */
+.switch {
+    position: relative;
+    width: 50px;
+    height: 28px;
+    flex-shrink: 0;
+}
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #ccc;
+    transition: 0.3s;
+    border-radius: 34px;
+}
+.slider:before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+.switch input:checked + .slider {
+    background: #cc5500;
+}
+.switch input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+/* ========== BOTTOM NAV ========== */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0 12px;
+    border-top: 1px solid #ddd;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    z-index: 20;
+}
+.bottom-nav .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #999;
+    cursor: pointer;
+    transition: 0.2s;
+    padding: 4px 12px;
+    position: relative;
+}
+.bottom-nav .nav-item.active {
+    color: #cc5500;
+}
+.bottom-nav .nav-item .label {
+    font-size: 10px;
+    margin-top: 2px;
+    color: inherit;
+}
+.bottom-nav .nav-item .badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #e74c3c;
+    color: white;
+    font-size: 10px;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 400px) {
+    .card-image {
+        height: 200px;
+    }
+    .header h1 {
+        font-size: 18px;
+    }
+}
+/* ========== EDIT PROFIL ========== */
+.edit-profile-btn {
+    margin-top: 15px;
+    background: #cc5500;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+.edit-profile-btn:active {
+    transform: scale(0.95);
+}
+
+/* ========== SEARCH ========== */
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+.search-result-item:active {
+    background: #f9f9f9;
+}
+.search-result-item .avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #cc5500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: white;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+.search-result-item .info {
+    flex: 1;
+}
+.search-result-item .info .name {
+    font-weight: bold;
+    font-size: 15px;
+}
+.search-result-item .info .bio {
+    font-size: 13px;
+    color: #888;
+}
+.search-result-item .follow-btn {
+    background: #cc5500;
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+}
+.search-result-item .follow-btn.following {
+    background: #eee;
+    color: #555;
+}
+
+/* ========== KOMENTAR LENGKAP ========== */
+.comment-thread {
+    margin-top: 8px;
+    padding-left: 15px;
+    border-left: 2px solid #eee;
+}
+.comment-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    align-items: flex-start;
+}
+.comment-item .avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #cc5500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: white;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+.comment-item .content {
+    flex: 1;
+}
+.comment-item .content .name {
+    font-weight: bold;
+    font-size: 13px;
+}
+.comment-item .content .text {
+    font-size: 13px;
+    color: #333;
+}
+.comment-item .content .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+}
+.comment-item .content .actions button {
+    background: none;
+    border: none;
+    font-size: 12px;
+    color: #888;
+    cursor: pointer;
+}
+.comment-item .content .actions button:active {
+    color: #cc5500;
+}
+.comment-item .content .actions .liked {
+    color: #e74c3c;
+}
+.comment-reply {
+    margin-left: 40px;
+    padding-left: 15px;
+    border-left: 2px solid #ddd;
+}
+.comment-input-reply {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    margin-left: 40px;
+}
+.comment-input-reply input {
+    flex: 1;
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    font-size: 12px;
+    outline: none;
+}
+.comment-input-reply input:focus {
+    border-color: #cc5500;
+}
+.comment-input-reply button {
+    background: #cc5500;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Dark mode untuk komentar */
+body.dark-theme .comment-item .content .text {
+    color: #ddd;
+}
+body.dark-theme .comment-item .content .actions button {
+    color: #aaa;
+}
+body.dark-theme .search-result-item {
+    border-color: #333;
+}
+body.dark-theme .search-result-item:active {
+    background: #1a1a2e;
+}
+body.dark-theme .search-result-item .info .bio {
+    color: #aaa;
+}
+body.dark-theme .search-result-item .follow-btn.following {
+    background: #2a2a3e;
+    color: #aaa;
+}
+body.dark-theme .comment-thread {
+    border-color: #333;
+}
+body.dark-theme .comment-reply {
+    border-color: #444;
+}
+body.dark-theme .comment-input-reply input {
+    background: #2a2a3e;
+    color: #e0e0e0;
+    border-color: #444;
+}
+body.dark-theme .comment-input-reply input:focus {
+    border-color: #cc5500;
+}
